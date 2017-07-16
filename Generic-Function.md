@@ -45,3 +45,29 @@ If dynamic compilation is acceptable (running `go build` in production environme
 `generic.Expand` relies on code generation. There are 3 options you can choose:
 
 * Dynamic compilation: generate the code, use `go build` to build plugin and load the plugin in runtime.
+* Plugin: generate the code, use `go build` to build plugin in the build time. And load the plugin in runtime.
+* Static codegen: generate the code and include the generated code in your other code.
+
+## Dynamic compilation
+
+go toolchain need to be installed in the production environment. Referenced packages need to be available at $GOPATH.
+
+`generic.Declare` is optional in this mode.
+
+## Plugin
+
+Every `generic.Expand` must have corresponding `generic.Declare` in the init() function. The plugin is built this way
+
+```
+gen plugin your_pkg generics.so
+```
+
+In your code, load plugin during startup, so that `generic.Expand` will find its implementation:
+
+```
+import "github.com/v2pro/wombat/generic"
+
+func main() {
+    generic.LoadPlugin("generics.so")
+}
+```
