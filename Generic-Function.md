@@ -1,5 +1,7 @@
 # Define
 
+For generic function provider
+
 ```golang
 package compare
 import "github.com/v2pro/wombat/generic"
@@ -17,6 +19,8 @@ if obj1 < obj2 {
 
 # Declare & Expand
 
+For generic function users
+
 ```golang
 import "github.com/v2pro/wombat/generic"
 func init() {
@@ -28,3 +32,6 @@ func MyFunction() {
        (func(float32, float32) int)
      compareSimpleValue(2.5, 3.6)
 }
+```
+
+If dynamic compilation is acceptable (running `go build` in production environment), you can use `generic.Expand` without `generic.Declare` first.
