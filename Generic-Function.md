@@ -24,6 +24,7 @@ func init() {
 }
 
 func MyFunction() {
-     compareSimpleValue := generic.Expand(compare.SimpleValue, generic.Float32).(func(float32, float32) int)
+     compareSimpleValue := generic.Expand(compare.SimpleValue, generic.Float32).
+       (func(float32, float32) int)
      compareSimpleValue(2.5, 3.6)
 }
