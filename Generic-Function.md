@@ -1,8 +1,9 @@
 # Define
 
 ```golang
+package compare
 import "github.com/v2pro/wombat/generic"
-var F = generic.Func("cmpSimpleValue(obj1 T, obj2 T) int").
+var SimpleValue = generic.Func("CompareSimpleValue(obj1 T, obj2 T) int").
     Params("T", "the type of value to compare").
     Body(`
 if obj1 < obj2 {
@@ -13,3 +14,16 @@ if obj1 < obj2 {
     return 1
 }')
 ```
+
+# Declare & Expand
+
+```golang
+import "github.com/v2pro/wombat/generic"
+func init() {
+    generic.Declare(compare.SimpleValue, generic.Int)
+}
+
+func MyFunction() {
+     compareSimpleValue := generic.Expand(compare.SimpleValue, generic.Float32).(func(float32, float32) int)
+     compareSimpleValue(2.5, 3.6)
+}
