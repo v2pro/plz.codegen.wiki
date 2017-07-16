@@ -24,11 +24,11 @@ For generic function users
 ```golang
 import "github.com/v2pro/wombat/generic"
 func init() {
-    generic.Declare(compare.SimpleValue, generic.Int)
+    generic.Declare(compare.SimpleValue, "T", generic.Float32)
 }
 
 func MyFunction() {
-     compareSimpleValue := generic.Expand(compare.SimpleValue, generic.Float32).
+     compareSimpleValue := generic.Expand(compare.SimpleValue, "T", generic.Float32).
        (func(float32, float32) int)
      compareSimpleValue(2.5, 3.6)
 }
