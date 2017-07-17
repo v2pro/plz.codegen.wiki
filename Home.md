@@ -1,1 +1,1 @@
-Welcome to the wombat wiki!
+* [Generic Function](Generic Function)
