@@ -56,7 +56,7 @@ go toolchain need to be installed in the production environment. Referenced pack
 
 ## Plugin
 
-Every `generic.Expand` must have corresponding `generic.Declare` in the init() function. The plugin is built this way
+Every `generic.Expand` must have corresponding `generic.Declare` in the init() function. We use the info declared to generate the code and package it as a plugin, so that `generic.Expand` will function. The plugin is built this way
 
 ```
 gen plugin your_pkg generics.so
@@ -71,3 +71,13 @@ func main() {
     generic.LoadPlugin("generics.so")
 }
 ```
+
+## Static Codegen
+
+Every `generic.Expand` must have corresponding `generic.Declare` in the init() function. We use the info declared to generate the code. The code by default is generated into your package as a single `generated.go` file.
+
+```golang
+gen code your_pkg
+```
+
+Because it is in your package, there is no need to add additional code to include the generated code.
