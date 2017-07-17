@@ -1,1 +1,1 @@
-* [Generic Function](Generic Function)
+* [Generic Function](Generic-Function)
