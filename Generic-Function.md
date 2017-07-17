@@ -61,4 +61,4 @@ Every `generic.Expand` must have corresponding `generic.Declare` in the init() f
 gen code your_pkg
 ```
 
-Because it is in your package, there is no need to add additional code to include the generated code.
+Because it is in your package, there is no need to add additional code to include the generated code. `generated.go` will register expanded functions into global variable, so that `generic.Expand` can look it up.
