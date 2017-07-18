@@ -40,9 +40,7 @@ type IntStringPair interface {
     GetSecond() string
     SetSecond(val string)
 }
-pair := generic.New(collection.Pair, new(IntStringPair), 
-    "T1", generic.Int, 
-    "T2", generic.String).(IntStringPair)
+pair := generic.New(collection.Pair, new(IntStringPair)).(IntStringPair)
 pair.GetFirst() // 0
 pair.SetFirst(1)
 pair.GetFirst() // 1
