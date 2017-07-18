@@ -13,20 +13,17 @@ first T1
 second T2
 `)
 
-Pair.
-    Func("New() S").
+Pair.Func("New() S").
     Body(`
 return &$structName{}
 `)
 
-Pair.
-    Func("SetFirst(pair S, val T1)").
+Pair.Func("SetFirst(pair S, val T1)").
     Body(`
 pair.first = val
 `)
 
-Pair.
-    Func("GetFirst(pair S) T1").
+Pair.Func("GetFirst(pair S) T1").
     Body(`
 return pair.first
 `)
