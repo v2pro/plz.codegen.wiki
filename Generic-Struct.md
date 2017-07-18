@@ -41,3 +41,11 @@ return pair.first
 
 For generic struct user
 
+```golang
+type IntStringPair interface {
+    GetFirst() int
+    SetFirst(val int)
+    GetSecond() string
+    SetSecond(val string)
+}
+```
