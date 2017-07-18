@@ -29,7 +29,7 @@ pair.first = val
 `)
 
 var pairGetFirst = generic.
-    Func("pairSetFirst(pair *pair<T1, T2>) T1").
+    Func("pairGetFirst(pair *pair<T1, T2>) T1").
     UseStruct(pair).
     Params("T1", "type for first element", "T2", "type for second element").
     Body(`
