@@ -19,9 +19,7 @@ var pairNew = generic.
 {{ $pair := gen "pair" "T1" .T1 "T2" .T2 }}
 return $pair{}
 `)
-```
 
-```golang
 var pairSetFirst = generic.
     Func("pairSetFirst(pair *pair<T1, T2>, val T1)").
     UseStruct(pair).
@@ -29,9 +27,7 @@ var pairSetFirst = generic.
     Body(`
 pair.first = val
 `)
-```
 
-```golang
 var pairGetFirst = generic.
     Func("pairSetFirst(pair *pair<T1, T2>) T1").
     UseStruct(pair).
