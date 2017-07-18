@@ -14,19 +14,19 @@ second T2
 `)
 
 Pair.
-    Func("New() pair<T1, T2>").
+    Func("New() S").
     Body(`
-return $structName{}
+return &$structName{}
 `)
 
 Pair.
-    Func("SetFirst(pair *pair<T1, T2>, val T1)").
+    Func("SetFirst(pair S, val T1)").
     Body(`
 pair.first = val
 `)
 
 Pair.
-    Func("GetFirst(pair *pair<T1, T2>) T1").
+    Func("GetFirst(pair S) T1").
     Body(`
 return pair.first
 `)
