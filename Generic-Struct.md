@@ -18,14 +18,14 @@ Pair.Func("New() S").
 return &$structName{}
 `)
 
-Pair.Func("SetFirst(pair S, val T1)").
+Pair.Func("SetFirst(val T1)").
     Body(`
-pair.first = val
+self.first = val
 `)
 
-Pair.Func("GetFirst(pair S) T1").
+Pair.Func("GetFirst() T1").
     Body(`
-return pair.first
+return self.first
 `)
 ```
 
