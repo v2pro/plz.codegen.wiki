@@ -6,7 +6,8 @@ For generic function provider
 package compare
 import "github.com/v2pro/wombat/generic"
 
-var SimpleValue = generic.Func("CompareSimpleValue(obj1 T, obj2 T) int").
+var SimpleValue = generic.
+    Func("compareSimpleValue(obj1 T, obj2 T) int").
     Params("T", "the type of value to compare").
     Body(`
 if obj1 < obj2 {
