@@ -3,7 +3,9 @@
 For generic struct provider 
 
 ```golang
-var pair = generic.
+package collection
+
+var Pair = generic.
     Struct("pair").
     Params("T1", "type for first element", "T2", "type for second element").
     Body(`
@@ -11,27 +13,20 @@ first T1
 second T2
 `)
 
-var pairNew = generic.
-    Func("pairNew() pair<T1, T2>").
-    UseStruct(pair).
-    Params("T1", "type for first element", "T2", "type for second element").
+Pair.
+    Func("New() pair<T1, T2>").
     Body(`
-{{ $pair := gen "pair" "T1" .T1 "T2" .T2 }}
-return $pair{}
+return $structName{}
 `)
 
-var pairSetFirst = generic.
-    Func("pairSetFirst(pair *pair<T1, T2>, val T1)").
-    UseStruct(pair).
-    Params("T1", "type for first element", "T2", "type for second element").
+Pair.
+    Func("SetFirst(pair *pair<T1, T2>, val T1)").
     Body(`
 pair.first = val
 `)
 
-var pairGetFirst = generic.
-    Func("pairGetFirst(pair *pair<T1, T2>) T1").
-    UseStruct(pair).
-    Params("T1", "type for first element", "T2", "type for second element").
+Pair.
+    Func("GetFirst(pair *pair<T1, T2>) T1").
     Body(`
 return pair.first
 `)
@@ -48,4 +43,8 @@ type IntStringPair interface {
     GetSecond() string
     SetSecond(val string)
 }
+pair := generic.New(collection.Pair, new(IntStringPair), "T1", generic.Int, "T2", generic.String).(IntStringPair)
+pair.GetFirst() // 0
+pair.SetFirst(1)
+pair.GetFirst() // 1
 ```
