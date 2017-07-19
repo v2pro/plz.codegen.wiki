@@ -41,7 +41,9 @@ type IntStringPair interface {
     GetSecond() string
     SetSecond(val string)
 }
-newPair := generic.Expand(collection.NewPair, "I", reflect.TypeOf(new(IntStringPair)).Elem()).(func() IntStringPair)
+newPair := generic.Expand(collection.NewPair, 
+    "I", reflect.TypeOf(new(IntStringPair)).Elem()).
+    (func() IntStringPair)
 pair := newPair()
 pair.GetFirst() // 0
 pair.SetFirst(1)
