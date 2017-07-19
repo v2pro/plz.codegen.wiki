@@ -5,6 +5,15 @@ For generic struct provider
 ```golang
 package collection
 
+/*
+example interface
+type IntStringPair interface {
+    First() int
+    SetFirst(val int)
+    Second() string
+    SetSecond(val string)
+}
+*/
 var pair = generic.
     Struct("pair").
     Params("I", "interface of the typed pair").
