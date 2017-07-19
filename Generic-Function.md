@@ -9,7 +9,7 @@ import "github.com/v2pro/wombat/generic"
 var SimpleValue = generic.
     Func("compareSimpleValue").
     Params("T", "the type of value to compare").
-    Body(`
+    Source(`
 func {{ .funcName }} (val1 T, val2 T) int {
     if val1 < val2 {
         return -1
