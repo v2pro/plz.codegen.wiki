@@ -29,9 +29,12 @@ func (pair *{{ .structName }}) First() {{ $T1|name }} {
 var NewPair = generic.
     Func("NewPair() I").
     Params("I", "interface of the typed pair").
-    UseStruct(pair, "I", ".I").
-    Body(`
-return &{{ .pair }}{}
+    ImportStruct(pair).
+    Source(`
+{{ $pair = expand "pairt" "I" .I }}
+func {{ .funcName }} () {{ .I|name }} {
+    return &{{ $pair }}{}
+}
 `)
 ```
 
