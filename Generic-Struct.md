@@ -31,7 +31,7 @@ var NewPair = generic.
     Params("I", "interface of the typed pair").
     ImportStruct(pair).
     Source(`
-{{ $pair = expand "pairt" "I" .I }}
+{{ $pair = expand "pair" "I" .I }}
 
 func {{ .funcName }} () {{ .I|name }} {
     return &{{ $pair }}{}
