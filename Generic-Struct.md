@@ -13,6 +13,7 @@ var pair = generic.
 {{ $T2 := .I | method "GetSecond" | returnType }}
 first {{ $T1 }}
 second {{ $T2 }}
+}
 `)
 
 pair.Func("SetFirst(val T1)").
