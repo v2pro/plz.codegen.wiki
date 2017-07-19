@@ -7,16 +7,19 @@ package compare
 import "github.com/v2pro/wombat/generic"
 
 var SimpleValue = generic.
-    Func("compareSimpleValue(obj1 T, obj2 T) int").
+    Func("compareSimpleValue").
     Params("T", "the type of value to compare").
     Body(`
-if obj1 < obj2 {
-    return -1
-} else if (obj1 == obj2) {
-    return 0
-} else {
-    return 1
-}')
+func {{ .funcName }} (val1 T, val2 T) int {
+    if val1 < val2 {
+        return -1
+    } else if val1 == val2 {
+        return 0
+    } else {
+        return 1
+    }
+}
+')
 ```
 
 # Use
