@@ -8,22 +8,22 @@ package collection
 var pair = generic.
     Struct("pair").
     Params("I", "interface of the typed pair").
-    Body(`
-{{ $T1 := .I | method "GetFirst" | returnType }}
-{{ $T2 := .I | method "GetSecond" | returnType }}
-first {{ $T1 }}
-second {{ $T2 }}
+    Source(`
+{{ $T1 := .I | method "First" | returnType }}
+{{ $T2 := .I | method "Second" | returnType }}
+
+type {{ .structName }} struct {
+    first {{ $T1 }}
+    second {{ $T2 }}
 }
-`)
 
-pair.Func("SetFirst(val T1)").
-    Body(`
-self.first = val
-`)
+func (pair *{{ .structName }}) SetFirst(val {{ $T1|name }}) {
+    pair.first = val
+}
 
-pair.Func("GetFirst() T1").
-    Body(`
-return self.first
+func (pair *{{ .structName }}) First() {{ $T1|name }} {
+    return pair.first
+}
 `)
 
 var NewPair = generic.
@@ -41,16 +41,16 @@ For generic struct user
 
 ```golang
 type IntStringPair interface {
-    GetFirst() int
+    First() int
     SetFirst(val int)
-    GetSecond() string
+    Second() string
     SetSecond(val string)
 }
 newPair := generic.Expand(collection.NewPair, 
     "I", reflect.TypeOf(new(IntStringPair)).Elem()).
     (func() IntStringPair)
 pair := newPair()
-pair.GetFirst() // 0
+pair.First() // 0
 pair.SetFirst(1)
-pair.GetFirst() // 1
+pair.First() // 1
 ```
