@@ -7,10 +7,12 @@ package collection
 
 var pair = generic.
     Struct("pair").
-    Params("T1", "type for first element", "T2", "type for second element").
+    Params("I", "interface of the typed pair").
     Body(`
-first T1
-second T2
+{{ $T1 := .I | method "GetFirst" | returnType }}
+{{ $T2 := .I | method "GetSecond" | returnType }}
+first {{ $T1 }}
+second {{ $T2 }}
 `)
 
 pair.Func("SetFirst(val T1)").
