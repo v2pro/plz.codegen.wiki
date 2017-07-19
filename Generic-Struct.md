@@ -5,7 +5,7 @@ For generic struct provider
 ```golang
 package collection
 
-var Pair = generic.
+var pair = generic.
     Struct("pair").
     Params("T1", "type for first element", "T2", "type for second element").
     Body(`
@@ -13,19 +13,20 @@ first T1
 second T2
 `)
 
-Pair.Func("New() S").
-    Body(`
-return &$structName{}
-`)
-
-Pair.Func("SetFirst(val T1)").
+pair.Func("SetFirst(val T1)").
     Body(`
 self.first = val
 `)
 
-Pair.Func("GetFirst() T1").
+pair.Func("GetFirst() T1").
     Body(`
 return self.first
+`)
+
+var NewPair = generic.Func("NewPair() I").
+    UseStruct(pair, "I").
+    Body(`
+return &$pair{}
 `)
 ```
 
@@ -40,7 +41,8 @@ type IntStringPair interface {
     GetSecond() string
     SetSecond(val string)
 }
-pair := generic.New(collection.Pair, new(IntStringPair)).(IntStringPair)
+newPair := generic.Expand(collection.NewPair, "I", reflect.TypeOf(new(IntStringPair)).Elem()).(func() IntStringPair)
+pair := newPair()
 pair.GetFirst() // 0
 pair.SetFirst(1)
 pair.GetFirst() // 1
