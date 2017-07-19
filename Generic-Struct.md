@@ -23,7 +23,8 @@ pair.Func("GetFirst() T1").
 return self.first
 `)
 
-var NewPair = generic.Func("NewPair() I").
+var NewPair = generic.
+    Func("NewPair() I").
     UseStruct(pair, "I").
     Body(`
 return &$pair{}
