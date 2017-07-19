@@ -32,6 +32,7 @@ var NewPair = generic.
     ImportStruct(pair).
     Source(`
 {{ $pair = expand "pairt" "I" .I }}
+
 func {{ .funcName }} () {{ .I|name }} {
     return &{{ $pair }}{}
 }
