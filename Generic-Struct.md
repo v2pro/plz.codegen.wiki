@@ -25,6 +25,7 @@ return self.first
 
 var NewPair = generic.
     Func("NewPair() I").
+    Params("I", "interface of the typed pair").
     UseStruct(pair, "I", ".I").
     Body(`
 return &$pair{}
