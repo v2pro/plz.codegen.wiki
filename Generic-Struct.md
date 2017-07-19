@@ -28,7 +28,7 @@ var NewPair = generic.
     Params("I", "interface of the typed pair").
     UseStruct(pair, "I", ".I").
     Body(`
-return &$pair{}
+return &{{ .pair }}{}
 `)
 ```
 
